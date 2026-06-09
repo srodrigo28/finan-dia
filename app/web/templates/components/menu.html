@@ -1,0 +1,22 @@
+{% set menu_items = [
+  {"id": "dashboard", "label": "Dashboard", "icon": "pie-chart", "href": url_for("web.show_dashboard")},
+  {"id": "movimento", "label": "Movimento", "icon": "arrow-up-down", "href": "#"},
+  {"id": "relatorio", "label": "Relatorio", "icon": "chart-column", "href": "#"},
+  {"id": "tarefas", "label": "Tarefas", "icon": "clipboard-check", "href": "#"},
+  {"id": "perfil", "label": "Perfil", "icon": "user-round", "href": "#"},
+] %}
+<nav class="rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(13,23,45,.95),rgba(10,18,35,.98))] px-2 py-3 shadow-[0_10px_45px_rgba(0,0,0,.28)] sm:px-3">
+  <div class="grid grid-cols-5 gap-0.5">
+    {% for item in menu_items %}
+      {% set is_active = active_menu == item.id %}
+      <a
+        href="{{ item.href }}"
+        class="flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-2xl px-1 py-3 text-center text-[11px] leading-tight transition sm:px-2 sm:text-[13px] {% if is_active %}text-electricSoft{% else %}text-slate-400 hover:text-white{% endif %}"
+      >
+        <i data-lucide="{{ item.icon }}" class="h-7 w-7 sm:h-8 sm:w-8 {% if is_active %}text-electricSoft{% endif %}"></i>
+        <span class="block w-full truncate">{{ item.label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+  <div class="mx-auto mt-4 h-1.5 w-32 rounded-full bg-slate-500/50 sm:w-40"></div>
+</nav>

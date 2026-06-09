@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Login | FinanDia{% endblock %}
+
+{% block content %}
+  <main class="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-10 sm:px-6">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(47,107,255,0.18),_transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(47,107,255,0.14),_transparent_24%),linear-gradient(180deg,_#081124_0%,_#040816_100%)]"></div>
+    <div class="pointer-events-none absolute -left-24 top-[-8%] h-[420px] w-[420px] rounded-full border border-blue-500/10"></div>
+    <div class="pointer-events-none absolute -left-12 top-[2%] h-[520px] w-[520px] rounded-full border border-blue-500/10"></div>
+    <div class="pointer-events-none absolute -right-16 bottom-[-12%] h-[340px] w-[340px] rounded-full border border-blue-500/10"></div>
+    <section class="relative z-10 w-full max-w-[760px] animate-floatin rounded-[2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(14,24,46,.94)_0%,rgba(8,14,29,.96)_100%)] p-5 shadow-glow backdrop-blur md:p-10">
+      <div class="mx-auto max-w-[560px]">
+        <div class="mb-8 flex justify-center">
+          <div class="flex h-24 w-24 items-center justify-center rounded-[1.75rem] bg-[linear-gradient(180deg,#3b82f6_0%,#2255ff_100%)] shadow-cta">
+            <i data-lucide="zap" class="h-11 w-11"></i>
+          </div>
+        </div>
+
+        <header class="mb-10 text-center">
+          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Bem-vindo de volta</h1>
+          <p class="mt-4 text-lg text-slate-300 sm:text-xl">Gerencie sua operacao com eficiencia</p>
+        </header>
+
+        <div class="mb-8 grid grid-cols-2 gap-2 rounded-2xl border border-white/10 bg-[#0a1224]/80 p-2">
+          <a href="{{ url_for('web.show_login') }}" class="flex items-center justify-center gap-3 rounded-[1.15rem] bg-white/6 px-4 py-4 text-lg font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,.05)]">
+            <i data-lucide="user-round" class="h-5 w-5 text-electricSoft"></i>
+            <span>Login</span>
+          </a>
+          <a href="{{ url_for('web.show_register') }}" class="flex items-center justify-center gap-3 rounded-[1.15rem] px-4 py-4 text-lg font-medium text-slate-400 transition hover:text-white">
+            <i data-lucide="user-round-plus" class="h-5 w-5"></i>
+            <span>Criar conta</span>
+          </a>
+        </div>
+
+        <form id="login-form" class="space-y-6" novalidate>
+          <div>
+            <label for="email" class="mb-3 block text-sm font-medium uppercase tracking-[0.24em] text-slate-400">E-mail</label>
+            <div class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-[#07101f]/90 px-5 py-5 transition focus-within:border-electric/70 focus-within:shadow-[0_0_0_4px_rgba(47,107,255,.12)] hover:border-white/20">
+              <i data-lucide="mail" class="h-6 w-6 text-slate-500 transition group-focus-within:text-electricSoft"></i>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="seu@email.com"
+                autocomplete="email"
+                class="w-full border-none bg-transparent text-xl text-white outline-none placeholder:text-slate-500"
+              />
+            </div>
+            <p data-error-for="email" class="mt-2 hidden text-sm text-rose-400"></p>
+          </div>
+
+          <div>
+            <label for="password" class="mb-3 block text-sm font-medium uppercase tracking-[0.24em] text-slate-400">Senha</label>
+            <div class="group flex items-center gap-4 rounded-2xl border border-white/10 bg-[#07101f]/90 px-5 py-5 transition focus-within:border-electric/70 focus-within:shadow-[0_0_0_4px_rgba(47,107,255,.12)] hover:border-white/20">
+              <i data-lucide="lock" class="h-6 w-6 text-slate-500 transition group-focus-within:text-electricSoft"></i>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Digite sua senha"
+                autocomplete="current-password"
+                class="w-full border-none bg-transparent text-xl text-white outline-none placeholder:text-slate-500"
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                class="rounded-full p-1 text-slate-500 transition hover:text-white"
+                aria-label="Mostrar ou ocultar senha"
+              >
+                <i data-lucide="eye" class="h-6 w-6"></i>
+              </button>
+            </div>
+            <p data-error-for="password" class="mt-2 hidden text-sm text-rose-400"></p>
+          </div>
+
+          <div class="flex flex-col gap-4 text-base text-slate-300 sm:flex-row sm:items-center sm:justify-between">
+            <label class="flex cursor-pointer items-center gap-3">
+              <input id="remember" name="remember" type="checkbox" class="peer sr-only" />
+              <span class="flex h-7 w-7 items-center justify-center rounded-md border border-white/10 bg-white/6 transition peer-checked:border-electric peer-checked:bg-electric">
+                <i data-lucide="check" class="h-4 w-4 text-transparent transition peer-checked:text-white"></i>
+              </span>
+              <span>Lembrar de mim</span>
+            </label>
+            <a href="#" class="font-semibold text-electric transition hover:text-blue-300">Esqueceu a senha?</a>
+          </div>
+
+          <button
+            type="submit"
+            class="flex w-full items-center justify-center gap-3 rounded-[1.35rem] bg-[linear-gradient(180deg,#3478ff_0%,#2255ff_100%)] px-6 py-5 text-2xl font-bold text-white shadow-cta transition duration-300 hover:-translate-y-0.5 hover:brightness-110 focus:outline-none focus:ring-4 focus:ring-blue-400/30"
+          >
+            <span>Entrar na plataforma</span>
+            <i data-lucide="arrow-right" class="h-7 w-7"></i>
+          </button>
+        </form>
+
+        <div class="my-9 flex items-center gap-5 text-lg text-slate-400">
+          <div class="h-px flex-1 bg-white/10"></div>
+          <span>Ou continue com</span>
+          <div class="h-px flex-1 bg-white/10"></div>
+        </div>
+
+        <button type="button" class="flex w-full items-center justify-center gap-4 rounded-2xl border border-electric/50 bg-[#07101f]/80 px-5 py-5 text-xl font-medium text-slate-100 transition hover:border-electric hover:bg-[#0a1630]">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-white text-lg font-bold text-slate-900">G</span>
+          <span>Google em breve</span>
+        </button>
+
+        <div class="mt-8 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-sm text-slate-300">
+          <p class="font-semibold text-white">Credenciais de teste</p>
+          <p class="mt-1">E-mail: {{ demo_email }}</p>
+          <p>Senha: {{ demo_password }}</p>
+        </div>
+      </div>
+    </section>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ asset_url('js/login.js') }}"></script>
+{% endblock %}

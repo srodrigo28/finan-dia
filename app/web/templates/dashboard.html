@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | FinanDia{% endblock %}
+
+{% block head %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+  <main class="relative isolate min-h-screen overflow-hidden bg-[radial-gradient(circle_at_top_left,_rgba(47,107,255,0.11),_transparent_22%),linear-gradient(180deg,_#07101f_0%,_#040816_100%)] px-1 py-1 sm:px-2 sm:py-2">
+    <div class="mx-auto max-w-[940px] animate-floatin">
+      <section class="rounded-[2.2rem] border border-white/10 bg-[linear-gradient(180deg,rgba(7,16,31,.97),rgba(5,11,22,.99))] p-3 shadow-glow sm:p-4">
+        <header class="mb-5 flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button type="button" class="flex h-14 w-14 items-center justify-center rounded-[1.35rem] border border-white/10 bg-white/5 text-slate-300 transition hover:border-electric/40 hover:text-white">
+              <i data-lucide="menu" class="h-8 w-8"></i>
+            </button>
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Dashboard</h1>
+          </div>
+
+          <button type="button" class="relative flex h-14 w-14 items-center justify-center rounded-[1.35rem] text-slate-300 transition hover:text-white">
+            <i data-lucide="bell" class="h-8 w-8"></i>
+            <span class="absolute right-3 top-3 h-3 w-3 rounded-full bg-electric"></span>
+          </button>
+        </header>
+
+        <section class="mb-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex items-center gap-3">
+            <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-electric/15 text-2xl font-bold text-electricSoft">{{ user_initials }}</div>
+            <div>
+              <p class="text-3xl font-bold text-white sm:text-4xl">Olá, {{ user_first_name }}!</p>
+              <p id="header-period-text" class="mt-1 text-xl text-slate-400">Aqui está o resumo.</p>
+            </div>
+          </div>
+
+          <div class="relative flex w-full justify-center lg:justify-end">
+            <div class="flex items-center justify-center rounded-[1.45rem] border border-white/10 bg-[#0a1224] px-4 py-3 text-2xl text-slate-200">
+              <div class="flex items-center justify-center gap-3">
+                <i data-lucide="calendar-days" class="h-7 w-7 text-slate-400"></i>
+                <span>{{ current_date_label }}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <article class="dashboard-card p-4 sm:p-5">
+            <div class="mb-4 flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
+              <div class="max-w-[320px]">
+                <h2 class="text-[2.25rem] font-bold leading-tight text-white">Análise</h2>
+                <p class="mt-1.5 text-2xl leading-[1.4] text-slate-400">Acompanhe lançamentos</p>
+              </div>
+
+              <div class="flex flex-col gap-2 sm:items-end">
+                <div class="grid grid-cols-2 rounded-[1.35rem] border border-white/10 bg-[#0a1224]/90 p-1.5">
+                  <button type="button" data-chart-view="line" class="chart-toggle-btn is-active">
+                    <i data-lucide="chart-no-axes-combined" class="h-6 w-6"></i>
+                    <span>Linha</span>
+                  </button>
+                  <button type="button" data-chart-view="pie" class="chart-toggle-btn">
+                    <i data-lucide="chart-pie" class="h-6 w-6"></i>
+                    <span>Pizza</span>
+                  </button>
+                </div>
+
+                <div class="relative w-full sm:w-[190px]" data-period-dropdown>
+                  <button type="button" class="period-dropdown-trigger period-select-lg" data-period-trigger aria-expanded="false">
+                    <span class="flex items-center gap-3">
+                      <i data-lucide="sliders-horizontal" class="period-select-leading-icon period-select-leading-icon-inline"></i>
+                      <span data-period-label>Dia</span>
+                    </span>
+                    <i data-lucide="chevron-down" class="period-select-icon period-select-icon-lg"></i>
+                  </button>
+                  <div class="period-dropdown-menu hidden" data-period-menu>
+                    <button type="button" class="period-dropdown-item is-active" data-period-option data-value="day">Dia</button>
+                    <button type="button" class="period-dropdown-item" data-period-option data-value="week">Semana</button>
+                    <button type="button" class="period-dropdown-item" data-period-option data-value="month">Mês</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="line-legend" class="mb-4 flex flex-wrap gap-x-5 gap-y-2 text-xl text-slate-200"></div>
+
+            <div id="line-chart-panel" class="chart-panel h-[360px]">
+              <canvas id="comparison-chart"></canvas>
+            </div>
+
+            <div id="pie-chart-panel" class="chart-panel hidden">
+              <div class="grid gap-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-center">
+                <div class="mx-auto h-[260px] w-[260px]">
+                  <canvas id="distribution-chart"></canvas>
+                </div>
+                <div id="distribution-list" class="space-y-4"></div>
+              </div>
+            </div>
+
+            <div id="summary-cards" class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4"></div>
+          </article>
+
+          <article class="dashboard-card p-5 sm:p-6">
+            <div class="flex items-center gap-5">
+              <div class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 sm:h-20 sm:w-20">
+                <i data-lucide="wallet" class="h-8 w-8 sm:h-10 sm:w-10"></i>
+              </div>
+              <div>
+                <p class="text-lg text-slate-400 sm:text-xl">Total movimentado</p>
+                <p id="total-moved-value" class="mt-1 text-[2.2rem] font-bold leading-none text-emerald-400 sm:text-[2.7rem]">R$ 0,00</p>
+                <p id="total-moved-change" class="mt-2 text-base font-medium text-emerald-400 sm:text-lg">+0%</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <div class="mt-4">
+          {% include "components/menu.html" %}
+        </div>
+      </section>
+    </div>
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ asset_url('js/dashboard.js') }}"></script>
+{% endblock %}

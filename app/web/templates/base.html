@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}FinanDia{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              midnight: "#040816",
+              panel: "#0b1325",
+              panelSoft: "#101a31",
+              electric: "#2f6bff",
+              electricSoft: "#6ea0ff",
+              stroke: "rgba(148, 163, 184, 0.22)",
+            },
+            boxShadow: {
+              glow: "0 0 0 1px rgba(59,130,246,.15), 0 24px 80px rgba(10,30,120,.45)",
+              cta: "0 20px 45px rgba(47,107,255,.42)",
+            },
+            animation: {
+              floatin: "floatin .65s ease-out both",
+            },
+            keyframes: {
+              floatin: {
+                "0%": { opacity: "0", transform: "translateY(24px) scale(.98)" },
+                "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+    <link rel="stylesheet" href="{{ asset_url('css/styles.css') }}" />
+    {% block head %}{% endblock %}
+  </head>
+  <body class="min-h-screen bg-midnight font-['Outfit'] text-white antialiased">
+    {% block content %}{% endblock %}
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>
